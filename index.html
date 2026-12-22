@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXCEL實戰：了解統計應用｜課程平台介紹</title>
+<style>
+:root{--g:#107c41;--gd:#0b5a2f;--ink:#0a3d22;--bg:#fff;--soft:#eef6f1;--line:#cfe3d7;--mute:#4d6b5a;--warn:#b54708;--bad:#b42318;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.25;margin:0;letter-spacing:.01em}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:600;transition:background .15s,border-color .15s,transform .15s}
+button:hover{border-color:var(--g)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.pri{background:var(--g);border-color:var(--g);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:12px 22px;font-weight:700}
+.pri:hover{background:var(--gd)}
+.ghost{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1.5px solid var(--g);color:var(--g);border-radius:999px;padding:11px 20px;font-weight:700;background:#fff}
+.ghost:hover{background:var(--soft)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:80px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--g);margin:0 0 10px}
+.sh{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+.lead{color:var(--mute);font-size:17px;max-width:46ch;margin:0 0 32px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--g);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.04em}
+.brand .lg{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
+.brand .lg svg{width:36px;height:36px}
+.brand small{display:block;font-size:11px;font-weight:600;opacity:.85;letter-spacing:.2em}
+header nav{display:flex;gap:4px;margin-inline-start:auto}
+header nav a{text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:8px;opacity:.9}
+header nav a:hover,header nav a.on{background:rgba(255,255,255,.16);opacity:1}
+header .pri{background:#fff;color:var(--g);border-color:#fff;padding:8px 16px;font-size:14px}
+header .pri:hover{background:var(--soft)}
+@media(max-width:820px){header nav{display:none}header .pri{margin-inline-start:auto}}
+
+/* hero */
+.hero{padding:64px 0 72px;background:linear-gradient(180deg,var(--soft),#fff)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,56px);margin:8px 0 18px}
+.hero h1 em{font-style:normal;color:var(--g)}
+.hero p{font-size:18px;color:var(--mute);max-width:36ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.chips span{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600}
+.stage{position:relative;aspect-ratio:1/1;max-width:440px;justify-self:center;width:100%}
+.stage .grid{position:absolute;inset:6%;border-radius:28px;background:
+  linear-gradient(var(--line) 1.5px,transparent 1.5px) 0 0/25% 20%,
+  linear-gradient(90deg,var(--line) 1.5px,transparent 1.5px) 0 0/25% 20%,#fff;border:2px solid var(--line)}
+.stage .mascot{position:absolute;inset:14% 12% 10%;animation:bob 3.2s ease-in-out infinite}
+.stage .mascot svg{width:100%;height:100%}
+.bubble{position:absolute;top:2%;right:0;background:#fff;border:2px solid var(--g);border-radius:16px 16px 4px 16px;padding:10px 14px;font-weight:700;font-size:15px;box-shadow:0 6px 20px rgba(16,124,65,.15);max-width:220px;cursor:pointer}
+.bubble small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.tag{position:absolute;background:var(--g);color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:6px 10px;font-family:ui-monospace,Menlo,monospace}
+.tag.t1{left:-2%;top:30%;transform:rotate(-6deg)}.tag.t2{left:4%;bottom:12%;transform:rotate(4deg);background:var(--ink)}.tag.t3{right:-2%;bottom:24%;transform:rotate(-3deg)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.stage .mascot{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:320px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.slist{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.slist button{width:100%;text-align:start;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
+.slist button b{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center}
+.slist button span{font-size:13px;font-weight:500;color:var(--mute)}
+.slist button[aria-selected="true"]{border-color:var(--g);background:var(--soft)}
+.slist button[aria-selected="true"] b{background:var(--g);color:#fff}
+.screen{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(10,61,34,.08)}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:var(--soft);border-bottom:1.5px solid var(--line);font-size:13px;color:var(--mute);font-weight:600}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-inline-start:8px}
+.sbody{padding:24px;min-height:340px}
+.sbody h3{font-size:22px;margin-bottom:6px}
+.sbody .d{color:var(--mute);margin:0 0 18px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.slist{grid-template-columns:repeat(2,1fr)}}
+
+/* demo widgets */
+.opts{display:grid;gap:8px;margin:12px 0}
+.opts button{border-radius:12px;text-align:start;font-weight:500}
+.opts button.sel{border-color:var(--g);background:var(--soft);color:var(--g);font-weight:700}
+.opts button.ok{border-color:var(--g);background:var(--soft);color:var(--g);font-weight:700}
+.opts button.no{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--mute)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.opts button:disabled{opacity:1;cursor:default}
+.why{background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:15px}
+.video{aspect-ratio:16/8;border-radius:14px;background:#0c2418;color:#fff;display:grid;place-items:center;position:relative;overflow:hidden}
+.video .play{width:64px;height:64px;border-radius:50%;background:var(--g);display:grid;place-items:center;border:0;padding:0}
+.video .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.prog{position:absolute;left:0;bottom:0;height:5px;background:#3ccf7f;width:0;transition:width .3s linear}
+.chap{display:grid;gap:6px;margin-top:12px}
+.chap button{border-radius:10px;text-align:start;font-weight:500;padding:7px 12px;display:flex;gap:10px}
+.chap button time{color:var(--g);font-weight:800;font-variant-numeric:tabular-nums}
+.chap button.on{border-color:var(--g);background:var(--soft)}
+table.sheet{border-collapse:collapse;font-size:14px;width:100%;max-width:440px}
+.sheet th,.sheet td{border:1px solid var(--line);padding:5px 10px;text-align:start}
+.sheet th{background:var(--soft);font-weight:700}
+.sheet td.h{background:#f7fbf8;color:var(--mute);width:34px;text-align:center}
+.pivot{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pivot .pill{border:1.5px dashed var(--g);border-radius:10px;padding:5px 10px;font-weight:700;font-size:14px;color:var(--g)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:3px;background:#fff;flex-wrap:wrap}
+.seg button{border:0;padding:7px 14px;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--g);color:#fff}
+.rub{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rub li{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.rub li.show{opacity:1;transform:none}
+.rub .ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px}
+.rub .y .ic{background:var(--g)}.rub .n .ic{background:var(--warn)}
+.rub small{display:block;color:var(--mute)}
+.verdict{margin-top:12px;font-weight:800;font-size:17px}
+
+/* units */
+.units{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ugrid button{border-radius:14px;text-align:start;display:flex;gap:10px;align-items:center;padding:12px 14px;font-weight:600;min-height:56px}
+.ugrid .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center;font-size:14px;font-weight:800}
+.ugrid em{margin-inline-start:auto;font-style:normal;font-size:12px;background:var(--g);color:#fff;border-radius:999px;padding:2px 8px}
+.ugrid button[aria-pressed="true"]{border-color:var(--g);background:var(--soft)}
+.ugrid button[aria-pressed="true"] .n{background:var(--g);color:#fff}
+.ucard{border:2px solid var(--line);border-radius:20px;padding:24px;position:sticky;top:88px;background:#fff}
+.ucard .no{font-size:13px;font-weight:700;color:var(--g);letter-spacing:.1em}
+.ucard h3{font-size:26px;margin:4px 0 10px}
+.ucard p{margin:0 0 14px;color:var(--mute)}
+.fns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.fns code{background:var(--soft);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;color:var(--gd)}
+.ucard ol{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px}
+.lock{display:flex;gap:8px;align-items:center;margin-top:16px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+@media(max-width:820px){.units{grid-template-columns:1fr}.ucard{position:static}}
+
+/* features */
+.band{background:var(--soft)}
+.fhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.fhead .lead{margin:0}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:20px}
+.feat .ico{width:42px;height:42px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px;font-size:18px}
+.feat h3{font-size:18px;margin-bottom:4px;font-family:inherit;font-weight:800}
+.feat p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+
+/* access */
+.access{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.acc{border:1.5px solid var(--line);border-radius:var(--r);padding:22px}
+.acc.hl{border-color:var(--g);border-width:2px}
+.acc h3{font-size:20px;margin-bottom:10px}
+.acc ul{margin:0;padding-inline-start:18px;color:var(--mute);display:grid;gap:4px}
+.acc .who{font-size:13px;font-weight:700;color:var(--g);margin:0 0 4px}
+@media(max-width:820px){.access{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1.5px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:700;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;color:var(--g);font-weight:400;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--mute)}
+
+/* final cta */
+.final{background:var(--g);color:#fff;text-align:center}
+.final h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:12px}
+.final p{opacity:.9;margin:0 0 28px}
+.final .pri{background:#fff;color:var(--g);border-color:#fff}
+.final .ghost{background:transparent;color:#fff;border-color:#fff}
+.final .ghost:hover{background:rgba(255,255,255,.12)}
+.final .cta{justify-content:center}
+footer{padding:24px 0;font-size:13px;color:var(--mute);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* 痛點 */
+.pains .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.pains .top .lead{margin:0}
+.seg{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;padding:8px 18px;background:none}
+.seg button[aria-pressed="true"]{background:var(--g);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;list-style:none;margin:0;padding:0}
+@media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+.pc{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:10px;align-content:start;transition:border-color .2s,box-shadow .2s}
+.pc .who{font-size:12.5px;font-weight:700;color:var(--mute)}
+.pc h3{margin:0;font-size:18px;line-height:1.4}
+.pc .ouch{margin:0;color:var(--mute);font-size:15px}
+.pc .fix{display:none;margin:0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.pc .fix b{display:block;color:var(--g);margin-bottom:2px}
+.pc button{justify-self:start;padding:7px 14px;font-size:14px;color:var(--g);border-color:var(--g)}
+.pc.on{border-color:var(--g);box-shadow:0 6px 20px rgba(16,124,65,.12)}
+.pc.on .fix{display:block}
+.pc .q{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fdecea;color:var(--bad);font-weight:800}
+.pc.on .q{background:var(--g);color:#fff}
+.pcount{margin:24px 0 0;font-weight:700;color:var(--g)}
+
+/* 介紹影片 */
+.vid{background:var(--ink,#0a3d22);color:#fff}
+.vid .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:center}
+@media(max-width:900px){.vid .wrap{grid-template-columns:1fr;gap:20px}}
+.vid h2{color:#fff}.vid .lead{color:#cfe8d8}.vid .eyebrow{color:#9fd9b5}
+.vframe{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.vframe video{display:block;width:100%;height:100%}
+.vlist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:6px}
+.vlist button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:10px 14px;min-height:44px}
+.vlist button:hover,.vlist button:focus-visible{background:rgba(255,255,255,.16)}
+.vlist button[aria-current="true"]{background:#fff;color:var(--g)}
+.vlist time{font-variant-numeric:tabular-nums;opacity:.8;font-size:14px;min-width:3.2em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="lg"><svg viewBox="0 0 220 190" aria-hidden="true"><path d="M51 112Q36 122 32 138" stroke="#107c41" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="32" cy="139" r="7" fill="#107c41"/><rect x="150" y="10" width="62" height="50" rx="8" fill="#ffffff" stroke="#107c41" stroke-width="4"/><rect x="160" y="38" width="10" height="14" rx="2" fill="#107c41"/><rect x="176" y="28" width="10" height="24" rx="2" fill="#107c41"/><rect x="192" y="18" width="10" height="34" rx="2" fill="#0b5a2f"/><path d="M76 150L74 176M124 150L126 176" stroke="#107c41" stroke-width="7" stroke-linecap="round"/><ellipse cx="70" cy="179" rx="11" ry="5.5" fill="#107c41"/><ellipse cx="130" cy="179" rx="11" ry="5.5" fill="#107c41"/>
+<rect x="50" y="50" width="100" height="100" rx="18" fill="#ffffff"/>
+<path d="M50 74V68A18 18 0 0 1 68 50H132A18 18 0 0 1 150 68V74Z" fill="#107c41"/>
+<text x="67" y="67" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">A</text><text x="100" y="67" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">B</text><text x="133" y="67" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+<path d="M83 74V150M117 74V150M50 134H150" stroke="#107c41" stroke-opacity=".14" stroke-width="2"/>
+<rect x="50" y="50" width="100" height="100" rx="18" fill="none" stroke="#107c41" stroke-width="7"/>
+<circle cx="82" cy="98" r="7.5" fill="#0a3d22"/><circle cx="118" cy="98" r="7.5" fill="#0a3d22"/><circle cx="84.5" cy="95.5" r="2.5" fill="#ffffff"/><circle cx="120.5" cy="95.5" r="2.5" fill="#ffffff"/>
+<ellipse cx="69" cy="112" rx="7" ry="4" fill="#5cb87f" fill-opacity=".45"/><ellipse cx="131" cy="112" rx="7" ry="4" fill="#5cb87f" fill-opacity=".45"/>
+<path d="M89 112Q100 124 111 112" stroke="#0a3d22" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="140" y="140" width="17" height="17" rx="3" fill="#0b5a2f" stroke="#ffffff" stroke-width="3"/><path d="M149 100Q166 86 172 66" stroke="#107c41" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="172" cy="64" r="7" fill="#107c41"/></svg></span><span>EXCEL實戰<small>了解統計應用</small></span></a>
+    <nav aria-label="頁面導覽">
+      <a href="#video">介紹影片</a><a href="#why">為什麼</a><a href="#how">怎麼學</a><a href="#try">動手試</a><a href="#units">10 個單元</a><a href="#features">平台功能</a><a href="#faq">常見問題</a>
+    </nav>
+    <a class="pri" href="platform.html">進入平台</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">線上數位課程平台</p>
+      <h1>用 <em>Excel</em> 學會統計，<br>AI 助教陪你練</h1>
+      <p>10 個單元，從平均數到卡方檢定。每單元都是前測、示範影片、實作、AI 批改四步驟，做中學、馬上知道哪裡要改。</p>
+      <div class="cta">
+        <a class="pri" href="platform.html#unit-4">▶ 免費看單元 4・樞紐分析</a>
+        <a class="ghost" href="#video">▶ 看 45 秒介紹影片</a>
+      </div>
+      <div class="chips"><span>10 個單元</span><span>AI 批改 Excel 檔</span><span>學習紀錄</span><span>完課證書</span></div>
+    </div>
+    <div class="stage" aria-hidden="false">
+      <div class="grid"></div>
+      <div class="mascot" aria-hidden="true"><svg viewBox="0 0 220 190" aria-hidden="true"><path d="M51 112Q36 122 32 138" stroke="#107c41" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="32" cy="139" r="7" fill="#107c41"/><path d="M76 150L74 176M124 150L126 176" stroke="#107c41" stroke-width="7" stroke-linecap="round"/><ellipse cx="70" cy="179" rx="11" ry="5.5" fill="#107c41"/><ellipse cx="130" cy="179" rx="11" ry="5.5" fill="#107c41"/>
+<rect x="50" y="50" width="100" height="100" rx="18" fill="#ffffff"/>
+<path d="M50 74V68A18 18 0 0 1 68 50H132A18 18 0 0 1 150 68V74Z" fill="#107c41"/>
+<text x="67" y="67" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">A</text><text x="100" y="67" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">B</text><text x="133" y="67" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+<path d="M83 74V150M117 74V150M50 134H150" stroke="#107c41" stroke-opacity=".14" stroke-width="2"/>
+<rect x="50" y="50" width="100" height="100" rx="18" fill="none" stroke="#107c41" stroke-width="7"/>
+<circle cx="82" cy="98" r="7.5" fill="#0a3d22"/><circle cx="118" cy="98" r="7.5" fill="#0a3d22"/><circle cx="84.5" cy="95.5" r="2.5" fill="#ffffff"/><circle cx="120.5" cy="95.5" r="2.5" fill="#ffffff"/>
+<ellipse cx="69" cy="112" rx="7" ry="4" fill="#5cb87f" fill-opacity=".45"/><ellipse cx="131" cy="112" rx="7" ry="4" fill="#5cb87f" fill-opacity=".45"/>
+<path d="M89 112Q100 124 111 112" stroke="#0a3d22" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="140" y="140" width="17" height="17" rx="3" fill="#0b5a2f" stroke="#ffffff" stroke-width="3"/><path d="M149 100Q170 84 176 62" stroke="#107c41" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="177" cy="60" r="7" fill="#107c41"/><path d="M188 46Q198 56 194 70M196 36Q210 52 204 74" stroke="#0b5a2f" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
+      <span class="tag t1">=AVERAGE()</span><span class="tag t2">=STDEV.S()</span><span class="tag t3">=CHISQ.TEST()</span>
+      <button class="bubble" id="bubble" type="button" aria-live="polite">嗨！我是格格<small>點我換一句</small></button>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="vid">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">介紹影片</p>
+      <h2 class="sh">45 秒看懂這個平台</h2>
+      <p class="lead">從自學統計的痛點開始，帶你看學習目標、10 個單元和四步驟學習流程。點下方段落可直接跳到那裡。</p>
+      <ul class="vlist" id="vlist"></ul>
+    </div>
+    <div class="vframe"><video id="introVid" src="intro.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="EXCEL實戰 平台介紹影片（有配音與字幕）"></video></div>
+  </div>
+</section>
+
+<section id="why" class="band pains">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="eyebrow">為什麼需要</p>
+        <h2 class="sh">自學 Excel 統計，常卡在這幾件事</h2>
+        <p class="lead">點每張卡片看平台怎麼解決，或一次切換全部。</p>
+      </div>
+      <div class="seg" role="group" aria-label="切換顯示">
+        <button type="button" id="pOff" aria-pressed="true">看痛點</button>
+        <button type="button" id="pOn" aria-pressed="false">看解法</button>
+      </div>
+    </div>
+    <ul class="pgrid" id="pgrid"></ul>
+    <p class="pcount" id="pcount" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">怎麼學</p>
+    <h2 class="sh">每個單元都是同樣的四步驟</h2>
+    <p class="lead">點左邊的步驟，看看平台上每一步長什麼樣子。</p>
+    <div class="steps">
+      <ul class="slist" role="tablist" aria-label="學習步驟" id="slist"></ul>
+      <div class="screen">
+        <div class="bar"><i></i><i></i><i></i><span id="sbar">單元 4・樞紐分析</span></div>
+        <div class="sbody" id="sbody" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="band">
+  <div class="wrap">
+    <p class="eyebrow">動手試</p>
+    <h2 class="sh">AI 助教怎麼批改？</h2>
+    <p class="lead">學員上傳 Excel 檔並寫下分析，格格會讀檔案內容、依評分標準逐項檢查。選一份範例作答看看結果。</p>
+    <div class="screen" style="max-width:860px">
+      <div class="bar"><i></i><i></i><i></i><span>單元 4・AI 批改示範</span></div>
+      <div class="sbody">
+        <div class="seg" role="group" aria-label="選擇範例作答" id="ansSeg">
+          <button aria-pressed="true" data-a="0">完整作答</button><button aria-pressed="false" data-a="1">只算了人數</button><button aria-pressed="false" data-a="2">用了加總</button>
+        </div>
+        <p class="why" id="ansText" style="margin-top:14px"></p>
+        <div class="row" style="margin-top:14px"><button class="pri" id="grade" type="button">送出批改 →</button></div>
+        <ul class="rub" id="rub"></ul>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="units">
+  <div class="wrap">
+    <p class="eyebrow">課程內容</p>
+    <h2 class="sh">10 個單元，一步步建立統計力</h2>
+    <p class="lead">點任一單元看學習目標、用到的 Excel 函數和影片段落。</p>
+    <div class="units">
+      <div class="ugrid" id="ugrid" role="group" aria-label="單元列表"></div>
+      <div class="ucard" id="ucard" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="band">
+  <div class="wrap">
+    <div class="fhead">
+      <div><p class="eyebrow">平台功能</p><h2 class="sh">學員和老師都照顧到</h2></div>
+      <div class="seg" role="group" aria-label="切換身分" id="roleSeg"><button aria-pressed="true" data-r="s">我是學員</button><button aria-pressed="false" data-r="t">我是老師</button></div>
+    </div>
+    <div class="fgrid" id="fgrid"></div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="wrap">
+    <p class="eyebrow">開始使用</p>
+    <h2 class="sh">登入前後看得到什麼</h2>
+    <p class="lead">先免費試看單元 4，喜歡再註冊解鎖全部課程。</p>
+    <div class="access">
+      <div class="acc"><p class="who">未登入</p><h3>免費試看</h3><ul><li>單元 4「樞紐分析」完整開放</li><li>前測、影片、實作、AI 批改都能用</li><li>其他 9 個單元鎖住</li></ul></div>
+      <div class="acc hl"><p class="who">註冊並登入</p><h3>全部解鎖</h3><ul><li>10 個單元全部開放</li><li>學習紀錄、頭貼、姓名可修改</li><li>勾「保持登入」，下次不用再登入</li><li>全部過關可下載完課證書</li></ul></div>
+      <div class="acc"><p class="who">教師</p><h3>掌握成效</h3><ul><li>登入後出現「教師」頁</li><li>各單元前測答對率、過關率</li><li>學員名單與學校／公司</li><li>一鍵匯出 CSV</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap">
+    <p class="eyebrow">常見問題</p>
+    <h2 class="sh" style="margin-bottom:20px">你可能想問</h2>
+    <div class="faq">
+      <details><summary>需要什麼程度才能上？</summary><p>不需要統計背景，會基本 Excel 輸入即可。每個單元先用前測了解你的起點，影片會從生活例子帶入觀念，再示範 Excel 操作。</p></details>
+      <details><summary>AI 批改有次數限制嗎？</summary><p>每個單元可以送出 3 次批改，系統會保留最近 3 次的回饋讓你比較。如果是連線失敗沒有批改成功，不會扣次數。</p></details>
+      <details><summary>問格格會直接給答案嗎？</summary><p>不會。格格會用提示、反問和步驟引導你，並告訴你可以回看影片的哪一段，幫你自己把題目做出來。</p></details>
+      <details><summary>我的學習紀錄誰看得到？</summary><p>你自己在「我的帳號」頁可以看到完整紀錄。註冊時若同意提供給授課教師，教師後台才會看到你的學習成效。</p></details>
+      <details><summary>每次都要重新登入嗎？</summary><p>預設每次打開都要按一次登入，避免別人用同一台電腦看到你的紀錄。登入時勾選「保持登入」，這台裝置下次就會直接進入。</p></details>
+      <details><summary>要怎麼拿到完課證書？</summary><p>10 個單元的 AI 批改全部過關後，「證書」頁會自動解鎖，可以下載印有你姓名的 PNG 證書。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>今天就從單元 4 開始</h2>
+    <p>約 1.5 分鐘影片＋一份實作，馬上體驗 AI 批改。</p>
+    <div class="cta"><a class="pri" href="platform.html#unit-4">▶ 免費試看單元 4</a><a class="ghost" href="platform.html">註冊看全部課程</a></div>
+  </div>
+</section>
+</main>
+<footer>EXCEL實戰：了解統計應用・期末線上數位課程產品</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const U=[{"t":"集中量數與變異量數","goal":"初學統計者在看完觀念教學與上機示範後，能於 15 分鐘內用 Excel 公式計算統計指標、製作圖表，並正確分析極端值對平均數的影響，選用適當的統計量。","fns":["AVERAGE","MEDIAN","MODE.SNGL","STDEV.S","直方圖"],"len":"約 15 分鐘","chap":["提問導入：為什麼平均月薪不可靠","觀念講解：平均數、中位數、眾數","圖表檢驗：極端值與右偏分佈","Excel 示範：AVERAGE／MEDIAN","兩班成績對比：STDEV.S 與離散度","選擇代表值並寫出結論"]},{"t":"分數轉換與 PR 值","goal":"能用 Excel 將原始分數轉為 z 分數與百分等級（PR），並說明學生在群體中的相對位置。","fns":["STANDARDIZE","PERCENTRANK.INC","RANK.EQ"],"len":"約 12 分鐘","chap":["提問導入：86 分算好嗎","z 分數：離平均數幾個標準差","Excel 示範：STANDARDIZE","PR 值與 PERCENTRANK.INC","解讀相對位置"]},{"t":"常態分配","goal":"能說明常態分配的特性，並用 Excel 計算特定區間的機率與相對落點。","fns":["NORM.DIST","NORM.S.DIST","NORM.INV"],"len":"約 15 分鐘","chap":["提問導入：身高、成績為什麼都像鐘形","常態分配的特性與 68-95-99.7","Excel 示範：NORM.DIST 求累積機率","NORM.INV 反推分數門檻","解讀機率結果"]},{"t":"樞紐分析","goal":"能用 Excel 樞紐分析表，不寫複雜公式就完成次數分配、分組平均，以及兩個類別變項的交叉比對。","fns":["樞紐分析表","值欄位設定：計數","值欄位設定：平均值"],"len":"約 1.5 分鐘","chap":["樞紐分析表能做什麼","插入樞紐分析表與欄位窗格","第 1 題：性別人數（計數）","第 2 題：不同性別的平均目標分數","第 3 題：性別 × 班級人數","第 4 題：性別 × 班級平均目標分數","重點整理"]},{"t":"抽樣與機率","goal":"能理解隨機抽樣與二項機率，並用 Excel 計算與模擬機率。","fns":["RAND","RANDBETWEEN","BINOM.DIST"],"len":"約 12 分鐘","chap":["提問導入：運氣還是有問題","隨機抽樣與樣本代表性","Excel 示範：RAND 與 RANDBETWEEN","BINOM.DIST 計算二項機率","樣本數與抽樣誤差"]},{"t":"假設檢定","goal":"能寫出虛無與對立假設，並以 p 值和顯著水準 α 做出正確決策與結論。","fns":["顯著水準 α","p 值","H0／H1"],"len":"約 15 分鐘","chap":["提問導入：差異是真的還是巧合","虛無假設與對立假設","顯著水準 α 與 p 值的比較","第一型、第二型錯誤","寫出正確的統計結論"]},{"t":"Z 檢定與 T 檢定","goal":"能用 Excel 資料分析工具執行 T 檢定，判讀 t 統計量與 p 值並做出決策。","fns":["T.TEST","資料分析 → t 檢定","Z.TEST"],"len":"約 18 分鐘","chap":["提問導入：兩班平均差 8 分","Z 檢定與 T 檢定差在哪","啟用分析工具箱","Excel 示範：兩個母體平均數差異檢定","判讀報表：t、自由度、p 值","寫出決策與建議"]},{"t":"信賴區間","goal":"能用 Excel 計算平均數的 95% 信賴區間，並正確解讀其意義。","fns":["CONFIDENCE.T","CONFIDENCE.NORM","T.INV.2T"],"len":"約 12 分鐘","chap":["提問導入：點估計 vs 區間估計","信賴區間的組成","Excel 示範：CONFIDENCE.T","畫出誤差線","正確解讀 95% 的意思"]},{"t":"類別資料與交叉表","goal":"能用 Excel 整理類別資料為交叉表，並計算期望次數。","fns":["COUNTIFS","樞紐分析表","期望次數"],"len":"約 12 分鐘","chap":["提問導入：類別資料怎麼分析","交叉表與邊際次數","Excel 示範：COUNTIFS 建交叉表","期望次數 = 列總 × 欄總 ÷ 總數","比較觀察與期望"]},{"t":"卡方檢定（進階）","goal":"能用 Excel 執行卡方獨立性檢定，判讀 p 值並撰寫結論。","fns":["CHISQ.TEST","CHISQ.DIST.RT","自由度"],"len":"約 15 分鐘","chap":["複習：觀察與期望次數","卡方統計量的意義","Excel 示範：CHISQ.TEST","自由度與 CHISQ.DIST.RT","撰寫檢定結論"]}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)};
+
+/* 格格對話泡泡 */
+const LINES=["嗨！我是格格","平均數會被極端值拉走喔","算人數記得用「計數」","p 值小於 .05 才拒絕 H0","卡住了？右下角問我！"];let li=0;
+$("bubble").onclick=()=>{li=(li+1)%LINES.length;$("bubble").innerHTML=esc(LINES[li])+"<small>點我換一句</small>"};
+
+/* 四步驟 */
+const STEPS=[
+ {t:"前測",s:"先知道自己會多少",h:"前測：3 題暖身",d:"全部回答完「送出」才會亮起，送出後才公布答案和解析；做完前測才開始看影片。",body:()=>`
+  <p style="margin:0;font-weight:700">想知道男生、女生各有幾人，把 ID 放到「值」之後，值欄位設定應選？</p>
+  <div class="opts" id="qOpts">${["加總","計數","平均值","最大值"].map((o,j)=>`<button data-o="${j}" aria-pressed="false">${"ABCD"[j]}. ${o}</button>`).join("")}</div>
+  <div class="row"><span class="hint" id="qHint">選一個答案才能送出</span><button class="pri" id="qSend" disabled>送出前測</button></div><div id="qWhy"></div>`},
+ {t:"示範影片",s:"分段看、隨時跳轉",h:"示範影片：點段落直接跳過去",d:"每段都附一句重點，看完前測就能播放，也可以調整播放速度。",body:()=>`
+  <div class="video"><button class="play" id="play" aria-label="播放示範"></button><div class="prog" id="prog"></div></div>
+  <div class="chap" id="vchap">${[["00:00","樞紐分析表能做什麼"],["00:15","第 1 題：性別人數（計數）"],["00:30","第 2 題：不同性別的平均目標分數"],["01:00","第 4 題：性別 × 班級平均"]].map(([a,b],k)=>`<button data-k="${k}"><time>${a}</time>${b}</button>`).join("")}</div>`},
+ {t:"實作",s:"下載練習檔動手做",h:"實作：照著影片做一次",d:"下載練習資料，在 Excel 做出樞紐分析表。點下面的欄位，把它們放進樞紐分析表試試。",body:()=>`
+  <table class="sheet"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td class="h">1</td><th>ID</th><th>Sex</th><th>Class</th><th>Goal</th></tr><tr><td class="h">2</td><td>S01</td><td>男</td><td>1班</td><td>80</td></tr><tr><td class="h">3</td><td>S02</td><td>女</td><td>1班</td><td>85</td></tr><tr><td class="h">4</td><td>S09</td><td>女</td><td>2班</td><td>86</td></tr></table>
+  <div class="pivot"><span class="hint">欄：</span><button data-pv="col">Sex</button><span class="hint">值：</span><button data-pv="val">ID</button><button data-pv="fn">加總</button></div>
+  <p class="why" id="pvOut">提示：值欄位要改成「計數」才是人數。</p>`},
+ {t:"AI 批改",s:"上傳檔案、逐項回饋",h:"AI 批改：讀你的 Excel 檔",d:"格格讀取上傳檔案裡的公式與數值，依評分標準逐項回饋，並指出可以回看的影片段落。每單元可送 3 次。",body:()=>`
+  <ul class="rub" style="margin-top:0">${[["y","人數正確","用「計數」得到男 8 人、女 16 人"],["y","平均正確","男 81.38、女 84.56"],["n","交叉表","少了 3 班的平均目標分數，回看 01:00"],["y","找出差異","指出 2 班男女差距最大"]].map(([c,a,b])=>`<li class="${c} show"><span class="ic">${c==="y"?"✓":"!"}</span><div><b>${a}</b><small>${b}</small></div></li>`).join("")}</ul>
+  <p class="verdict">3 / 4 項達成，補上交叉表就過關！</p>`}];
+let step=0;
+function drawSteps(){
+  $("slist").innerHTML=STEPS.map((s,i)=>`<li><button role="tab" aria-selected="${i===step}" data-s="${i}"><b>${i+1}</b>${s.t}<span>${s.s}</span></button></li>`).join("");
+  const s=STEPS[step];$("sbody").innerHTML=`<h3>${s.h}</h3><p class="d">${s.d}</p>`+s.body();
+  bindStep();
+}
+function bindStep(){
+  if(step===0){let pick=null;
+    $("qOpts").onclick=e=>{const b=e.target.closest("button");if(!b||$("qSend").dataset.done)return;pick=+b.dataset.o;
+      $("qOpts").querySelectorAll("button").forEach(x=>{x.classList.toggle("sel",x===b);x.setAttribute("aria-pressed",x===b)});$("qSend").disabled=false;$("qHint").textContent="可以送出了"};
+    $("qSend").onclick=()=>{$("qSend").dataset.done=1;$("qSend").disabled=true;$("qHint").textContent="已送出";
+      $("qOpts").querySelectorAll("button").forEach(x=>{const j=+x.dataset.o;x.classList.remove("sel");if(j===1)x.classList.add("ok");else if(j===pick)x.classList.add("no");x.disabled=true});
+      $("qWhy").innerHTML=`<p class="why"><b>${pick===1?"答對了！":"再想想："}</b>值的預設是加總，但把學號加起來沒有意義；改成「計數」才是人數。</p><div class="row" style="margin-top:10px"><button data-next>下一步：看影片 →</button></div>`}}
+  if(step===1){let tm=null,p=0;const set=k=>{$("vchap").querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===k))};
+    $("play").onclick=()=>{if(tm){clearInterval(tm);tm=null;return}tm=setInterval(()=>{p=Math.min(100,p+2);$("prog").style.width=p+"%";set(p<17?0:p<33?1:p<66?2:3);if(p>=100){clearInterval(tm);tm=null;toast("影片看完了，下一步去實作吧！")}},80)};
+    $("vchap").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k;p=[0,17,33,67][k];$("prog").style.width=p+"%";set(k)}}
+  if(step===2){const st={fn:"加總"};
+    $("sbody").querySelector(".pivot").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+      if(b.dataset.pv==="fn"){st.fn=st.fn==="加總"?"計數":st.fn==="計數"?"平均值":"加總";b.textContent=st.fn}
+      $("pvOut").innerHTML=st.fn==="計數"?"<b>答對了！</b>男 8 人、女 16 人。":st.fn==="平均值"?"ID 的平均值沒有意義；平均值要配 Goal（目標分數）。":"加總會把學號加起來，再點一次換成「計數」。"}}
+}
+$("slist").onclick=e=>{const b=e.target.closest("button");if(!b)return;step=+b.dataset.s;drawSteps()};
+$("slist").onkeydown=e=>{if(!["ArrowDown","ArrowUp","ArrowRight","ArrowLeft"].includes(e.key))return;e.preventDefault();step=(step+(/Down|Right/.test(e.key)?1:3))%4;drawSteps();$("slist").querySelector(`[data-s="${step}"]`).focus()};
+$("sbody").addEventListener("click",e=>{if(e.target.closest("[data-next]")){step=1;drawSteps()}});
+drawSteps();
+
+/* AI 批改示範 */
+const ANS=[
+ {t:"「男生 8 人、女生 16 人（計數）。平均目標分數男 81.38、女 84.56。交叉表中 2 班男生平均 77、女生 85.83，差距最大。」",r:[1,1,1,1]},
+ {t:"「用樞紐分析表算出男生 8 人、女生 16 人。」",r:[1,0,0,0]},
+ {t:"「男生目標分數 651、女生 1353，女生比較高。」",r:[0,0,0,0]}];
+const RUB=[["人數正確","用「計數」得到男 8 人、女 16 人","把 ID 放到值，改成「計數」→ 回看 00:15"],["平均正確","用「平均值」比較男女目標分數","Goal 要選「平均值」，加總會受人數影響 → 回看 00:30"],["交叉表正確","性別 × 班級的人數與平均","把班級加入列 → 回看 00:45"],["找出差異","指出差距最大的班級","比較各班男女平均 → 回看 01:00"]];
+let ans=0;
+const showAns=()=>{$("ansText").textContent=ANS[ans].t;$("rub").innerHTML="";$("verdict").textContent=""};
+$("ansSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;ans=+b.dataset.a;$("ansSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));showAns()};
+$("grade").onclick=()=>{const r=ANS[ans].r;$("grade").disabled=true;$("verdict").textContent="格格批改中…";
+  $("rub").innerHTML=RUB.map((x,i)=>`<li class="${r[i]?"y":"n"}"><span class="ic">${r[i]?"✓":"!"}</span><div><b>${x[0]}</b><small>${r[i]?x[1]:x[2]}</small></div></li>`).join("");
+  const lis=[...$("rub").children];lis.forEach((li,i)=>setTimeout(()=>li.classList.add("show"),250+i*280));
+  setTimeout(()=>{const n=r.filter(Boolean).length;$("verdict").textContent=n===4?"4 / 4 全部達成，過關！🎉":`${n} / 4 項達成，照提示修改後再送一次。`;$("grade").disabled=false},250+4*280)};
+showAns();
+
+/* 單元 */
+let cur=3;
+function drawUnits(){
+  $("ugrid").innerHTML=U.map((u,i)=>`<button aria-pressed="${i===cur}" data-u="${i}"><span class="n">${i+1}</span><span>${esc(u.t)}</span>${i===3?"<em>免費</em>":""}</button>`).join("");
+  const u=U[cur];
+  $("ucard").innerHTML=`<div class="no">單元 ${cur+1} / 10・${esc(u.len)}</div><h3>${esc(u.t)}</h3><p>${esc(u.goal)}</p><div class="fns">${u.fns.map(f=>`<code>${esc(f)}</code>`).join("")}</div><b style="font-size:14px">影片段落</b><ol>${u.chap.map(c=>`<li>${esc(c)}</li>`).join("")}</ol>
+  <div class="lock">${cur===3?`🎁 免費開放，不用登入就能學。<a href="platform.html#unit-4" style="margin-inline-start:auto;font-weight:700;color:var(--g)">立即試看 →</a>`:`🔒 註冊並登入後解鎖。`}</div>`;
+}
+$("ugrid").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.u;drawUnits()};
+drawUnits();
+
+/* 功能 */
+const FEAT={s:[["?","問格格 AI 助教","右下角隨時發問，按鈕可拖曳不擋內容；用提示引導，不直接給答案。"],["▶","分段影片＋重點","每段影片附一句重點，點段落直接跳轉。"],["✓","前測與即時解析","答完才能送出，送出後才公布答案。"],["⬇","下載練習檔","每單元附 Excel 練習資料，照影片動手做。"],["★","AI 批改 Excel","讀取你上傳的公式與數值，逐項回饋並指出回看段落。"],["≡","學習紀錄","前測、批改歷程、筆記都保存，登入就能接著學。"],["☺","個人帳號","可換頭貼、改姓名；勾選保持登入免重複登入。"],["←","清楚的回上一頁","按鈕寫明會回到哪一頁，和瀏覽器返回鍵一致。"],["🏅","完課證書","全部過關後下載印有姓名的證書。"]],
+ t:[["%","各單元成效","前測答對率、過關率、平均提交次數一目了然。"],["👥","學員名單","看到每位學員的身分、學校／公司與進度。"],["⬇","匯出 CSV","一鍵下載成績資料，方便評分與報告。"],["🔒","尊重隱私","只有學員同意提供的紀錄才會出現在後台。"],["▣","截圖與影片空間","每單元預留截圖與示範影片位置，可自行放入教材。"],["✎","內容依影片校準","段落與重點依影片文字稿整理，AI 回答以講義為依據。"]]};
+let role="s";
+const drawFeat=()=>{$("fgrid").innerHTML=FEAT[role].map(([i,h,p])=>`<div class="feat"><div class="ico" aria-hidden="true">${i}</div><h3>${h}</h3><p>${p}</p></div>`).join("")};
+$("roleSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.dataset.r;$("roleSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawFeat()};
+drawFeat();
+
+/* 導覽高亮 */
+const links=[...document.querySelectorAll("header nav a")];
+
+
+const VCH=[[0,"痛點"],[8.9,"平台登場"],[14.4,"學習目標"],[22,"教學內容"],[30.1,"四步驟學習"],[39.2,"免費試看"]];
+{const v=$("introVid"),L=$("vlist");
+ L.innerHTML=VCH.map(([t,n],i)=>`<li><button type="button" data-vt="${t}"><time>0:${String(Math.floor(t)).padStart(2,"0")}</time>${n}</button></li>`).join("");
+ L.addEventListener("click",e=>{const b=e.target.closest("[data-vt]");if(!b)return;v.currentTime=+b.dataset.vt;v.play().catch(()=>{})});
+ v.addEventListener("timeupdate",()=>{let k=0;VCH.forEach(([t],i)=>{if(v.currentTime>=t-0.05)k=i});L.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",i===k))});}
+const PAINS=[
+ ["學員","課本只有公式，不知道 Excel 要按哪裡","統計課教的是公式推導，真的打開 Excel 卻不知道該用哪個函數、資料要怎麼排。","每個單元都標出要用的 Excel 函數，示範影片一步一步操作給你看，練習檔下載就能做。"],
+ ["學員","影片看完就忘，想複習找不到那一段","一支影片從頭看到尾，回頭想找某個步驟只能拖進度條慢慢找。","影片切成段落，點時間就跳到那裡；每段附重點講義，複習不用重看整支。"],
+ ["學員","作業交出去，要等好幾天才知道對不對","等老師批改回來，早就忘了當初怎麼算的，錯的地方也來不及改。","上傳 Excel 檔後 AI 立即批改，逐項對照評分標準，還告訴你該回去看影片哪一段。"],
+ ["學員","卡關的時候，找不到人問","半夜做作業卡住，老師同學都在睡，只好放棄或亂猜。","右下角的 AI 助教格格隨時可以問，它會用提示引導你想，不會直接給答案。"],
+ ["學員","算得出數字，卻不會解讀結果","p 值算出來了，但不知道代表什麼、結論該怎麼寫。","每個單元都要寫一段自己的分析，AI 會檢查你的推論是否合理、和檔案數值是否一致。"],
+ ["老師","全班進度看不到，誰卡住也不知道","學生學到哪、哪一題最多人錯，只能等期末考才發現。","老師後台一眼看到每位學員的過關狀態、提交次數與 AI 批改紀錄，還能匯出成績表。"]
+];
+const pOpen=new Set();
+function drawPains(){
+  $("pgrid").innerHTML=PAINS.map(([w,t,o,f],i)=>{const on=pOpen.has(i);return`<li class="pc${on?" on":""}"><span class="q" aria-hidden="true">${on?"✓":"!"}</span><span class="who">${w}的痛點</span><h3>${t}</h3><p class="ouch">${o}</p><p class="fix" id="fix${i}"><b>平台怎麼解決</b>${f}</p><button type="button" data-pain="${i}" aria-expanded="${on}" aria-controls="fix${i}">${on?"收起":"平台怎麼解決 →"}</button></li>`}).join("");
+  $("pcount").textContent=pOpen.size?`已看 ${pOpen.size} / ${PAINS.length} 個解法`:"";
+  $("pOn").setAttribute("aria-pressed",pOpen.size===PAINS.length);$("pOff").setAttribute("aria-pressed",pOpen.size===0);
+}
+drawPains();
+$("pgrid").addEventListener("click",e=>{const b=e.target.closest("[data-pain]");if(!b)return;const i=+b.dataset.pain;pOpen.has(i)?pOpen.delete(i):pOpen.add(i);drawPains();$("pgrid").querySelector(`[data-pain="${i}"]`).focus()});
+$("pOn").onclick=()=>{PAINS.forEach((_,i)=>pOpen.add(i));drawPains()};
+$("pOff").onclick=()=>{pOpen.clear();drawPains()};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["video","why","how","try","units","features","faq"].forEach(id=>io.observe($(id)));
+</script>
+</body>
+</html>
